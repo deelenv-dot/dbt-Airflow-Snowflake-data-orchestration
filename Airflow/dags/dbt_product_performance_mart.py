@@ -4,8 +4,11 @@ from datetime import datetime
 from airflow.sdk import dag
 from airflow.providers.docker.operators.docker import DockerOperator
 
+# Docker image that bundles the dbt project and Snowflake profile
 DOCKER_IMAGE = "deelenv/dbt-product-mart:latest"
+# Path to the dbt project inside the container image
 PROJECT_DIR = "/app/my_project"
+# Target mart lineage selector
 DBT_MODEL = "fact_product_performance"
 
 default_args = {
@@ -26,6 +29,7 @@ default_args = {
 def dbt_product_performance_mart():
     """Execute core dbt commands sequentially inside the dbt Docker image."""
 
+    # Install/resolve dbt packages before other commands
     dbt_deps = DockerOperator(
         task_id="dbt_deps",
         image=DOCKER_IMAGE,
@@ -37,6 +41,7 @@ def dbt_product_performance_mart():
         network_mode="bridge",
     )
 
+    # Remove previous compilation artifacts to ensure clean builds
     dbt_clean = DockerOperator(
         task_id="dbt_clean",
         image=DOCKER_IMAGE,
@@ -48,6 +53,7 @@ def dbt_product_performance_mart():
         network_mode="bridge",
     )
 
+    # Validate SQL/Jinja macros compile successfully
     dbt_compile = DockerOperator(
         task_id="dbt_compile",
         image=DOCKER_IMAGE,
@@ -59,6 +65,7 @@ def dbt_product_performance_mart():
         network_mode="bridge",
     )
 
+    # Build mart lineage in Snowflake using the prebuilt image
     dbt_run = DockerOperator(
         task_id="dbt_run",
         image=DOCKER_IMAGE,
@@ -70,6 +77,7 @@ def dbt_product_performance_mart():
         network_mode="bridge",
     )
 
+    # Execute schema/data tests for the targeted mart lineage
     dbt_test = DockerOperator(
         task_id="dbt_test",
         image=DOCKER_IMAGE,
@@ -81,7 +89,7 @@ def dbt_product_performance_mart():
         network_mode="bridge",
     )
 
-    dbt_deps >> dbt_clean >> dbt_compile >> dbt_run >> dbt_test
+    dbt_clean >> dbt_deps >> dbt_compile >> dbt_run >> dbt_test
 
 
 dag = dbt_product_performance_mart()

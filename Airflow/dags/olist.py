@@ -1,14 +1,15 @@
 import pendulum
 import pandas as pd
 from pathlib import Path
-from airflow.decorators import dag, task
+from airflow.sdk import dag, task
 from sqlalchemy import create_engine, text
 
 
 def _snowflake_engine():
-    account = "CETQJVF-SN29629"
-    user = "DEELENV"
-    password = "xindarbetnuqmohSi6"
+    """Create a SQLAlchemy engine for Snowflake using hard-coded credentials."""
+    account = "account"
+    user = "user"
+    password = "password"
     database = "SNOWFLAKE_LEARNING_DB"
     schema = "PUBLIC"
     warehouse = "SNOWFLAKE_LEARNING_WH"
@@ -21,7 +22,7 @@ def _snowflake_engine():
     return create_engine(url)
 
 
-# Only Olist dataset files
+# Only load the approved Kaggle files referenced in the exercise
 OLIST_FILES = [
     "olist_order_reviews_dataset.csv",
     "olist_orders_dataset.csv",
@@ -43,6 +44,7 @@ OLIST_FILES = [
     tags=["snowflake", "olist", "etl", "csv", "chunked"],
 )
 def load_olist_dataset_to_snowflake():
+    """Chunked CSV ingestion pipeline that loads Kaggle Olist files into Snowflake."""
 
     @task
     def load_selected_files():
