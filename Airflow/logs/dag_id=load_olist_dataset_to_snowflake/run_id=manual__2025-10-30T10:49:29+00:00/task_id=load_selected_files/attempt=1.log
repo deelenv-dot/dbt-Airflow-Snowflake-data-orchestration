@@ -1,0 +1,16 @@
+{"timestamp":"2025-10-30T10:49:32.782446Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2025-10-30T10:49:32.782935Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/olist.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2025-10-30T10:49:33.052879Z","level":"warning","event":"The `airflow.decorators.dag` attribute is deprecated. Please use `'airflow.sdk.dag'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/olist.py","lineno":4,"logger":"py.warnings"}
+{"timestamp":"2025-10-30T10:49:33.053109Z","level":"warning","event":"The `airflow.decorators.task` attribute is deprecated. Please use `'airflow.sdk.task'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/olist.py","lineno":4,"logger":"py.warnings"}
+{"timestamp":"2025-10-30T10:49:33.359279Z","level":"info","event":"Snowflake Connector for Python Version: 3.18.0, Python Version: 3.12.12, Platform: Linux-6.10.14-linuxkit-aarch64-with-glibc2.36","logger":"snowflake.connector.connection","filename":"connection.py","lineno":521}
+{"timestamp":"2025-10-30T10:49:33.359849Z","level":"info","event":"Connecting to GLOBAL Snowflake domain","logger":"snowflake.connector.connection","filename":"connection.py","lineno":1464}
+{"timestamp":"2025-10-30T10:49:36.377571Z","level":"info","event":"Loading olist_order_reviews_dataset.csv into olist_order_reviews_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:50:33.016646Z","level":"info","event":"Loading olist_orders_dataset.csv into olist_orders_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:51:38.903347Z","level":"info","event":"Loading olist_products_dataset.csv into olist_products_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:51:59.529378Z","level":"info","event":"Loading olist_sellers_dataset.csv into olist_sellers_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:52:01.744082Z","level":"info","event":"Loading product_category_name_translation.csv into product_category_name_translation using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:52:03.669974Z","level":"info","event":"Loading olist_geolocation_dataset.csv into olist_geolocation_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:58:04.414336Z","level":"info","event":"Loading olist_order_items_dataset.csv into olist_order_items_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:59:05.498027Z","level":"info","event":"Loading olist_order_payments_dataset.csv into olist_order_payments_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T10:59:43.920780Z","level":"info","event":"Loading olist_customers_dataset.csv into olist_customers_dataset using chunks...","logger":"task.stdout"}
+{"timestamp":"2025-10-30T11:00:28.620593Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.decorators.python._PythonDecoratedOperator","filename":"python.py","lineno":218}

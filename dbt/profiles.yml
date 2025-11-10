@@ -1,0 +1,13 @@
+my_project:
+  outputs:
+    dev:
+      account: CETQJVF-SN29629
+      database: SNOWFLAKE_LEARNING_DB
+      password: xindarbetnuqmohSi6
+      role: ACCOUNTADMIN
+      schema: PUBLIC
+      threads: 4
+      type: snowflake
+      user: DEELENV
+      warehouse: SNOWFLAKE_LEARNING_WH
+  target: dev

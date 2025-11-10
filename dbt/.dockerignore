@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+my_project/target/
+my_project/dbt_packages/
+my_project/logs/
+my_project/.DS_Store
+.venv/
+dbt_venv/
