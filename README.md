@@ -1,12 +1,12 @@
 # Product Performance Mart & Orchestration
 
-Modern data workflows project built around the Olist dataset, combining dbt modeling, data quality testing, documentation, and Dockerized orchestration in Apache Airflow.
+Modern data workflows project built around the Kaggle Olist economic dataset, combining dbt modeling, data quality testing, documentation, and Dockerized orchestration in Apache Airflow.
 
 ## Highlights
 - **dbt Core project** (`dbt/my_project`) with staging, intermediate, and mart layers producing multiple fact tables (`fact_orders`, `fact_orders_geography`, `fact_seller_performance`, `fact_product_performance`).
 - **Data quality** enforced via schema tests (built-in `not_null`, `unique`, reusable `non_negative`, and custom checks).
 - **Comprehensive docs** using dbt `schema.yml` descriptions and lineage exploration via `dbt docs`.
-- **Source ingestion** triggered by Airflow DAG `load_olist_dataset_to_snowflake` (`Airflow/dags/olist.py`), which reads Kaggle’s Olist CSVs (per [activity instructions](02_airflow_dbt_snowflake_introduction/exercise/activity_2_load_olist_data_to_snowflake.md)), loads them to Snowflake, and feeds the downstream dbt models.
+- **Source ingestion** triggered by Airflow DAG `load_olist_dataset_to_snowflake` (`Airflow/dags/olist.py`), which reads Kaggle’s Olist CSVs, loads them to Snowflake, and feeds the downstream dbt models.
 - **Containerized execution** through a dedicated dbt Docker image published as `deelenv/dbt-product-mart:latest`.
 - **Airflow orchestration** (`Airflow/dags/dbt_product_performance_mart.py`) leveraging `DockerOperator` to run dbt commands end-to-end.
 
@@ -54,12 +54,12 @@ docker run --rm -it deelenv/dbt-product-mart:latest \
 ## Airflow Orchestration
 - Upstream ingestion DAG: `load_olist_dataset_to_snowflake` (`Airflow/dags/olist.py`), which copies Kaggle CSVs into Snowflake via chunked Pandas loads with duplicate protection.
 - Mart DAG: `dbt_product_performance_mart` in `Airflow/dags/dbt_product_performance_mart.py`
-- Uses `DockerOperator` tasks: `dbt deps → dbt clean → dbt compile → dbt run → dbt test`
+- Uses `DockerOperator` tasks: `dbt clean → dbt deps → dbt compile → dbt run → dbt test`
 - Assumes the Airflow scheduler/worker containers mount `/var/run/docker.sock` so they can launch the dbt image.
 - Adjust `DOCKER_IMAGE` or inject secrets via env vars as needed.
 
 ### Running Airflow Locally
-1. From `05_weekly_project/week-5-product-perf-mart/`, run `docker compose up -d`.
+1. Run `docker compose up -d` for Airlow and dbt images.
 2. Ensure the compose services mount the Docker socket and any required volumes.
 3. Trigger the DAG via the Airflow UI once the scheduler detects it.
 
